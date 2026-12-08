@@ -40,4 +40,8 @@ Click the Buckler Shield icon to:
 - switch individual protections on or off
 - see what was blocked on the current tab
 
+## Report a problem
+
+Found an ad or pop-up that wasn't blocked, or a website that stopped working? [Open an issue](../../issues/new) with the website address and what happened.
+
 © 2026 ITS Nepal Private Limited
