@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adservice.google.com",
+        "amazon-adsystem.com",
+        "adnxs.com",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "criteo.com",
+        "criteo.net",
+        "taboola.com",
+        "outbrain.com",
+        "mgid.com",
+        "revcontent.com",
+        "zedo.com",
+        "popads.net",
+        "popcash.net",
+        "popmyads.com",
+        "propellerads.com",
+        "propellerclick.com",
+        "onclickads.net",
+        "onclkds.com",
+        "onclickmax.com",
+        "onclickperformance.com",
+        "adsterra.com",
+        "highperformanceformat.com",
+        "a-ads.com",
+        "adcash.com",
+        "exoclick.com",
+        "exosrv.com",
+        "juicyads.com",
+        "hilltopads.net",
+        "hilltopads.com",
+        "clickadu.com",
+        "clickaine.com",
+        "trafficjunky.net",
+        "trafficstars.com",
+        "tsyndicate.com",
+        "monetag.com",
+        "galaksion.com",
+        "admaven.com",
+        "ad-maven.com",
+        "bidvertiser.com",
+        "yllix.com",
+        "adglare.net",
+        "adskeeper.com",
+        "adskeeper.co.uk",
+        "pushground.com",
+        "richads.com",
+        "evadav.com",
+        "clickadilla.com",
+        "adspyglass.com",
+        "ero-advertising.com"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "/__yield/",
+      "resourceTypes": [
+        "script",
+        "xmlhttprequest",
+        "ping",
+        "other",
+        "sub_frame"
+      ]
+    }
+  }
+]

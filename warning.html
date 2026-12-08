@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dangerous site blocked</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  :root { --bg: #b3261e; --card: #fff; --text: #1f1f1f; --muted: #5f6368; --line: #e8eaed; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         background: var(--bg); font: 15px/1.5 system-ui, -apple-system, sans-serif; color: var(--text); }
+  .card { background: var(--card); max-width: 620px; width: 100%; border-radius: 16px; padding: 32px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  .top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .top img { width: 44px; height: 44px; }
+  h1 { font-size: 24px; margin: 0; line-height: 1.2; }
+  .url { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #fce8e6; color: #b3261e;
+         padding: 8px 10px; border-radius: 8px; word-break: break-all; margin: 16px 0; }
+  ul { padding-left: 20px; margin: 8px 0 20px; }
+  li { margin: 6px 0; }
+  .advice { color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  button { font: inherit; padding: 10px 18px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line); background: #fff; }
+  #back { background: #1a73e8; color: #fff; border-color: #1a73e8; font-weight: 600; }
+  details { margin-top: 18px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
+  .risky { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .risky button { color: #b3261e; border-color: #f4c7c3; }
+  .credit { text-align: center; margin-top: 16px; font-size: 12px; color: rgba(255,255,255,.85); }
+  .credit a { color: inherit; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <img src="icons/icon128.png" alt="">
+      <h1>This site looks dangerous</h1>
+    </div>
+    <p>Buckler Shield stopped this page because it may be a <b>phishing</b> site: a fake page made to steal your passwords, bank details or crypto wallet.</p>
+    <div class="url" id="url"></div>
+    <b>Why it was blocked</b>
+    <ul id="reasons"></ul>
+    <p class="advice">If you got this link in an email, text or chat, don't trust it. To reach your account, type the real website address yourself or use the official app.</p>
+    <div class="buttons">
+      <button id="back">← Back to safety</button>
+    </div>
+    <div id="realBox" hidden style="margin-top:16px;padding:12px 14px;border-radius:10px;background:#e6f4ea;color:#137333">
+      ✅ The real <b id="bankName"></b> website is <a id="realLink" style="color:#137333;font-weight:600"></a>
+    </div>
+    <p id="strictNote" hidden class="advice">🔒 Nepal banking protection: fake bank and wallet sites can't be opened. If you think this is a mistake, turn off <b>Phishing protection</b> in the Buckler Shield menu.</p>
+    <details id="risk">
+      <summary>I understand the risk</summary>
+      <div class="risky">
+        <button id="once">Continue to this site (this time only)</button>
+        <button id="always">Always trust this site</button>
+      </div>
+    </details>
+  </main>
+  <div class="credit">Buckler Shield · © 2026 <a href="https://itsnpl.com" target="_blank" rel="noopener">ITS Nepal Private Limited</a></div>
+  <script src="warning.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; width: 300px; margin: 0; padding: 14px; color: #202124; }
+  h1 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5f6368; margin: 14px 0 6px; }
+  .site { font-weight: 600; word-break: break-all; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; gap: 8px; }
+  .muted { color: #5f6368; font-size: 12px; }
+  .total { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+  .total b { font-size: 26px; color: #d93025; }
+  .stats { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
+  .stats span:nth-child(even) { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .stats .zero { color: #9aa0a6; font-weight: 400; }
+  .log { list-style: none; padding: 0; margin: 0; max-height: 150px; overflow-y: auto; border: 1px solid #e8eaed; border-radius: 6px; }
+  .log li { padding: 5px 8px; border-bottom: 1px solid #f1f3f4; font-size: 12px; }
+  .log li:last-child { border-bottom: 0; }
+  .log .d { color: #5f6368; word-break: break-all; }
+  .log .t { float: right; color: #9aa0a6; }
+  .empty { padding: 8px; color: #9aa0a6; font-size: 12px; }
+  button { width: 100%; padding: 7px; margin-top: 8px; border: 1px solid #dadce0; border-radius: 6px; background: #f8f9fa; cursor: pointer; }
+  button.primary { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  button.link { width: auto; border: 0; background: none; color: #1a73e8; padding: 0; margin: 0; font-size: 12px; }
+  #reload { display: none; }
+  .credit { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e8eaed; text-align: center; font-size: 11px; color: #9aa0a6; line-height: 1.5; }
+  .credit a { color: #5f6368; }
+  hr { border: 0; border-top: 1px solid #e8eaed; margin: 12px 0; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/icon32.png" width="22" height="22" alt=""> Buckler Shield</h1>
+  <div class="muted">Current site</div>
+  <div class="site" id="site">—</div>
+  <div id="bankBadge" hidden style="margin-top:6px;padding:6px 8px;border-radius:6px;font-size:12px;font-weight:600"></div>
+  <div class="row">
+    <label for="protect">Protect this site</label>
+    <input type="checkbox" id="protect">
+  </div>
+
+  <div class="total"><b id="total">0</b><span>blocked on this tab</span></div>
+  <h2>Breakdown</h2>
+  <div class="stats" id="stats"></div>
+
+  <div class="row" style="margin-top:14px">
+    <h2 style="margin:0">Recent activity</h2>
+    <button class="link" id="reset">Reset</button>
+  </div>
+  <ul class="log" id="log"></ul>
+
+  <div class="row muted" style="margin-top:8px">
+    <span>All time: <b id="allTime">0</b> blocked</span>
+    <button class="link" id="feedback">Send feedback</button>
+  </div>
+
+  <hr>
+  <div class="row">
+    <label for="enabled">Extension on</label>
+    <input type="checkbox" id="enabled">
+  </div>
+  <div class="row">
+    <label for="phishing">Phishing protection</label>
+    <input type="checkbox" id="phishing">
+  </div>
+  <div class="row muted" style="margin-top:-4px">
+    <span id="feed">—</span>
+    <button class="link" id="refreshFeed">Update now</button>
+  </div>
+  <div class="row">
+    <label for="blockTabs">Block new tabs &amp; pop-ups</label>
+    <input type="checkbox" id="blockTabs">
+  </div>
+  <div class="row">
+    <label for="scamAds">Remove fake notification ads</label>
+    <input type="checkbox" id="scamAds">
+  </div>
+  <div class="row">
+    <label for="youtube">Block YouTube ads</label>
+    <input type="checkbox" id="youtube">
+  </div>
+  <div class="row">
+    <label for="allSites">Protect all sites <span class="muted">(may break logins)</span></label>
+    <input type="checkbox" id="allSites">
+  </div>
+  <button id="reload" class="primary">Reload page to apply</button>
+  <div class="credit">Buckler Shield by ITS Nepal Private Limited<br>© 2026 · <a href="https://itsnpl.com" target="_blank" rel="noopener">itsnpl.com</a> · <a href="https://itsnpl.com/buckler-shield/privacy/" target="_blank" rel="noopener">Privacy</a></div>
+  <script src="phish-core.js"></script>
+  <script src="feedback-config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

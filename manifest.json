@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "Buckler Shield – Ad, Pop-up & Phishing Blocker",
+  "short_name": "Buckler",
+  "author": "ITS Nepal Private Limited",
+  "homepage_url": "https://itsnpl.com",
+  "version": "1.2.0",
+  "description": "Blocks ads, pop-ups, unwanted tabs, YouTube ads and phishing sites without breaking the video player.",
+  "permissions": [
+    "declarativeNetRequest",
+    "scripting",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "alarms",
+    "downloads",
+    "notifications",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules/ads.json"
+      },
+      {
+        "id": "youtube",
+        "enabled": true,
+        "path": "rules/youtube.json"
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Buckler Shield",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "phish-core.js",
+        "guard.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "scam.js"
+      ],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ]
+}

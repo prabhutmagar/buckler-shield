@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buckler Shield feedback</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  :root { --text: #1f1f1f; --muted: #5f6368; --line: #dadce0; --blue: #1a73e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+         background: #f1f3f4; font: 15px/1.5 system-ui, -apple-system, sans-serif; color: var(--text); }
+  .card { background: #fff; max-width: 560px; width: 100%; border-radius: 16px; padding: 28px 32px; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .top img { width: 36px; height: 36px; }
+  h1 { font-size: 22px; margin: 0; }
+  p.lead { color: var(--muted); margin: 4px 0 20px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  label small { font-weight: 400; color: var(--muted); }
+  select, textarea, input[type=text], input[type=email] {
+    width: 100%; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; }
+  select:focus, textarea:focus, input:focus { outline: 2px solid var(--blue); outline-offset: -1px; border-color: var(--blue); }
+  textarea { min-height: 130px; resize: vertical; }
+  .check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin-top: 8px; color: var(--muted); font-size: 14px; }
+  button { margin-top: 22px; width: 100%; font: inherit; font-weight: 600; padding: 11px; border-radius: 8px; border: 0;
+           background: var(--blue); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .status { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+  .ok { background: #e6f4ea; color: #137333; }
+  .err { background: #fce8e6; color: #b3261e; }
+  .meta { margin-top: 18px; color: var(--muted); font-size: 12px; }
+  .credit { text-align: center; margin-top: 16px; font-size: 12px; color: #5f6368; }
+  .credit a { color: inherit; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <img src="icons/icon128.png" alt="">
+      <h1>Send feedback</h1>
+    </div>
+    <p class="lead">Found an ad that wasn't blocked, a site that broke, or have an idea? Tell us.</p>
+
+    <form id="form">
+      <label for="type">What is it about?</label>
+      <select id="type" required>
+        <option>Ad or pop-up not blocked</option>
+        <option>Website broken by the extension</option>
+        <option>Phishing / fake site report</option>
+        <option>Wrong phishing warning</option>
+        <option>Bug</option>
+        <option>Suggestion</option>
+        <option>Other</option>
+      </select>
+
+      <label for="message">Your message</label>
+      <textarea id="message" required maxlength="4000" placeholder="What happened, and what did you expect?"></textarea>
+
+      <label for="page">Website <small>(optional)</small></label>
+      <input type="text" id="page" placeholder="https://…">
+      <label class="check"><input type="checkbox" id="includePage" checked> Include this website address</label>
+
+      <label for="email">Your email <small>(optional, only if you want a reply)</small></label>
+      <input type="email" id="email" placeholder="you@example.com">
+
+      <button type="submit" id="send">Send feedback</button>
+      <div id="status" class="status" hidden></div>
+    </form>
+    <div class="meta" id="meta"></div>
+  </main>
+  <div class="credit">Buckler Shield · © 2026 <a href="https://itsnpl.com" target="_blank" rel="noopener">ITS Nepal Private Limited</a></div>
+  <script src="feedback-config.js"></script>
+  <script src="feedback.js"></script>
+</body>
+</html>
