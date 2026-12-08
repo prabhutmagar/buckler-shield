@@ -9,3 +9,6 @@ cp -R icons rules dist/buckler-shield/
 rm -f dist/buckler-shield/build.sh
 (cd dist && zip -qr "buckler-shield-$VERSION.zip" buckler-shield)
 echo "dist/buckler-shield-$VERSION.zip"
+# Store upload (Chrome Web Store / Edge Add-ons): manifest.json must be at the top of the zip.
+(cd dist/buckler-shield && zip -qr "../buckler-shield-$VERSION-store.zip" .)
+echo "dist/buckler-shield-$VERSION-store.zip"

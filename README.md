@@ -2,6 +2,8 @@
 
 A browser extension for Brave, Chrome and Edge by [ITS Nepal Private Limited](https://itsnpl.com).
 
+**Website:** https://itsnpl.com/buckler-shield/
+
 - Blocks pop-up tabs, pop-up windows and forced redirects on streaming sites, without breaking the video player
 - Removes invisible click-catching overlays and fake "notification" scam boxes
 - Blocks YouTube ads
