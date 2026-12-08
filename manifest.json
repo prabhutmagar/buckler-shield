@@ -4,7 +4,7 @@
   "short_name": "Buckler",
   "author": "ITS Nepal Private Limited",
   "homepage_url": "https://itsnpl.com",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Blocks ads, pop-ups, unwanted tabs, YouTube ads and phishing sites without breaking the video player.",
   "permissions": [
     "declarativeNetRequest",
