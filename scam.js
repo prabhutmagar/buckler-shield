@@ -6,7 +6,34 @@
   window.__streamShieldScam = true;
 
   const { enabled = true, scamAds = true } = await chrome.storage.local.get(['enabled', 'scamAds']);
-  if (!enabled || !scamAds) return;
+  if (!enabled) return;
+
+  // A real click on a visible link is the user's choice: tell the background, so a tab or
+  // navigation to that site (even a betting site) isn't closed as a pop-up.
+  const allowLink = (e) => {
+    if (!e.isTrusted || !(e.target instanceof Element)) return;
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const r = a.getBoundingClientRect();
+    const huge = r.width * r.height > innerWidth * innerHeight * 0.5;
+    const visible = (a.textContent || '').trim() || a.querySelector('img, svg, picture');
+    if (huge || !visible) return; // invisible full-page "click catcher" links are ads, not choices
+    const hosts = [];
+    try {
+      const u = new URL(a.href, location.href);
+      if (!/^https?:$/.test(u.protocol)) return;
+      hosts.push(u.hostname);
+      for (const k of ['q', 'url', 'u', 'target', 'dest', 'redirect']) {
+        const v = u.searchParams.get(k);
+        if (v && /^https?:\/\//i.test(v)) hosts.push(new URL(v).hostname);
+      }
+    } catch { return; }
+    chrome.runtime.sendMessage({ type: 'allowNav', hosts: hosts.join(',') }).catch(() => {});
+  };
+  addEventListener('pointerdown', allowLink, true);
+  addEventListener('keydown', (e) => { if (e.key === 'Enter') allowLink(e); }, true);
+
+  if (!scamAds) return;
 
   const SCAM = new RegExp([
     'premium (account|membership|access) (is |has been )?(activated|approved|unlocked)',
@@ -20,7 +47,7 @@
   ].join('|'), 'i');
   const PROTECT = 'video, iframe[src*="player"], input[type=password]';
 
-  const report = (detail) => chrome.runtime.sendMessage({ type: 'blocked', kind: 'fake_alert', detail }).catch(() => {});
+  const report = (detail, kind = 'fake_alert') => chrome.runtime.sendMessage({ type: 'blocked', kind, detail }).catch(() => {});
 
   const isScamBox = (el) => {
     if (!(el instanceof HTMLElement) || el === document.body || el === document.documentElement) return false;
@@ -35,8 +62,31 @@
     return text.length < 600 && SCAM.test(text);
   };
 
+  // Banner ads (Adsterra "atOptions … invoke.js") sit in floating boxes with a close button.
+  // The ad script itself is blocked; remove the floating box it would have filled.
+  const AD_LOADER = 'script[src*="/invoke.js"], script[src*="/tag.min.js"]';
+  const killAdBoxes = () => {
+    const loaders = [...document.querySelectorAll(AD_LOADER)];
+    for (const s of document.querySelectorAll('script:not([src])')) {
+      if (/\batOptions\s*=|aclib\.run(Pop|Banner|Interstitial)/.test(s.textContent)) loaders.push(s);
+    }
+    for (const s of loaders) {
+      let box = null;
+      for (let el = s.parentElement, i = 0; el && el !== document.body && i < 5; el = el.parentElement, i++) {
+        const pos = getComputedStyle(el).position;
+        if (pos === 'fixed' || pos === 'sticky') { box = el; break; }
+      }
+      if (box && !box.querySelector(PROTECT)) {
+        console.debug('[Buckler] removed floating ad box', box);
+        box.remove();
+        report('floating banner ad', 'overlay');
+      }
+    }
+  };
+
   const scan = () => {
     if (!document.body) return;
+    killAdBoxes();
     // Cheap gate: only look closer when scam wording is somewhere on the page.
     if (!SCAM.test(document.body.textContent || '')) return;
     // A small ad iframe whose whole content is the scam box: hide this frame's page.

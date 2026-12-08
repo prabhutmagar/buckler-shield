@@ -83,7 +83,12 @@ chrome.webNavigation.onCommitted.addListener(async (d) => {
 });
 
 // ---- Close tabs/windows that a protected site opens to another domain
-const watched = new Map(); // new tabId -> { srcSite, sourceTabId, until }
+const watched = new Map(); // new tabId -> { srcSite, sourceTabId, until, adOnly }
+
+// Betting / casino sites that pop-under ad networks open (1xBet, Melbet…). Pop-ups and
+// tab redirects to these are blocked on every site, unless the user clicked a link to them.
+const AD_LANDING = /(^|[.-])(1xbet|1x-bet|1xbit|melbet|22bet|mostbet|1win|betwinner|linebet|megapari|paripesa|betandyou|helabet|888starz|parimatch|4rabet|dafabet|betway|bet365|betano|stake|bcgame|bc-game|pin-up|pinup|vulkan|joycasino|jvspin|1xslots|starda)([.-]|$)/i;
+const isAdLanding = (host) => !!host && AD_LANDING.test(host);
 
 // ---- Blocked-item stats: per tab (for the popup) and all-time totals
 let queue = Promise.resolve();
@@ -144,6 +149,9 @@ function checkTab(tabId, url) {
   const host = url && hostOf(url);
   if (!host) return; // about:blank etc. — wait for the real URL
   if (siteOf(host) === w.srcSite) return; // same site (e.g. you middle-clicked another movie)
+  // On unprotected sites only betting/casino pop-ups are closed; keep watching through
+  // the ad network's redirects until one shows up or the time runs out.
+  if (w.adOnly && !isAdLanding(host)) return;
   watched.delete(tabId);
   if (userClicked(w.sourceTabId, host)) return; // the user clicked a link to this site
   chrome.tabs.remove(tabId).catch(() => {});
@@ -157,8 +165,9 @@ function checkTab(tabId, url) {
 chrome.webNavigation.onCreatedNavigationTarget.addListener(async (d) => {
   const s = await getSettings();
   const src = await chrome.tabs.get(d.sourceTabId).catch(() => null);
-  if (!s.blockTabs || !src || !isProtected(src.url, s)) return;
-  watched.set(d.tabId, { srcSite: siteOf(hostOf(src.url)), sourceTabId: d.sourceTabId, until: Date.now() + WATCH_MS });
+  if (!s.enabled || !s.blockTabs || !src || !hostOf(src.url)) return;
+  const adOnly = !isProtected(src.url, s);
+  watched.set(d.tabId, { srcSite: siteOf(hostOf(src.url)), sourceTabId: d.sourceTabId, until: Date.now() + WATCH_MS, adOnly });
   checkTab(d.tabId, d.url);
 });
 
@@ -173,7 +182,9 @@ async function guardRedirect(d) {
   const host = hostOf(d.url);
   const userNav = USER_TRANSITIONS.has(d.transitionType) ||
     d.transitionQualifiers.some((q) => q === 'forward_back' || q === 'from_address_bar');
-  if (prev && host && !userNav && !userClicked(d.tabId, host) && isProtected(prev, s) && siteOf(host) !== siteOf(hostOf(prev))) {
+  const leaving = prev && host && !userNav && !userClicked(d.tabId, host) && siteOf(host) !== siteOf(hostOf(prev));
+  // Protected sites: any redirect to another site. Every site: redirects to betting/casino ads.
+  if (leaving && (isProtected(prev, s) || (s.enabled && s.blockTabs && isAdLanding(host) && !isAdLanding(hostOf(prev))))) {
     chrome.tabs.update(d.tabId, { url: prev }).catch(() => {});
     record(d.tabId, 'redirect', d.url);
     return;
