@@ -68,7 +68,9 @@
         "jxvhaxblryi.com",
         "jfamwkypijo.com",
         "d3g5ovfngjw9bw.cloudfront.net",
-        "acscdn.com"
+        "acscdn.com",
+        "washingmigraine.com",
+        "coutersraying.com"
       ]
     }
   },
@@ -111,6 +113,20 @@
     },
     "condition": {
       "regexFilter": "/[0-9a-f]{32}/invoke\\.js",
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]{2}/[0-9a-f]{24}",
       "domainType": "thirdParty",
       "resourceTypes": [
         "script"

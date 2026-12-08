@@ -84,9 +84,29 @@
     }
   };
 
+  // Ad cards often live in a (closed) shadow root attached to an element on <body>,
+  // where page-level text and selectors can't see them. Content scripts can open them.
+  const shadowOf = (el) => {
+    try { return chrome.dom?.openOrClosedShadowRoot?.(el) || el.shadowRoot; } catch { return el.shadowRoot; }
+  };
+  const scanShadows = () => {
+    for (const host of document.querySelectorAll('body > *, html > *, body > * > *')) {
+      const root = shadowOf(host);
+      if (!root || !SCAM.test(root.textContent || '')) continue;
+      const inner = [...root.querySelectorAll('*')].find((el) => isScamBox(el));
+      const cs = getComputedStyle(host);
+      if (!inner && cs.position !== 'fixed' && !isScamBox(host)) continue;
+      if (host.querySelector(PROTECT) || root.querySelector(PROTECT)) continue;
+      console.debug('[Buckler] removed fake notification (shadow)', host);
+      report((root.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80));
+      host.remove();
+    }
+  };
+
   const scan = () => {
     if (!document.body) return;
     killAdBoxes();
+    scanShadows();
     // Cheap gate: only look closer when scam wording is somewhere on the page.
     if (!SCAM.test(document.body.textContent || '')) return;
     // A small ad iframe whose whole content is the scam box: hide this frame's page.
