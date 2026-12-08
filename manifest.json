@@ -4,7 +4,7 @@
   "short_name": "Buckler",
   "author": "ITS Nepal Private Limited",
   "homepage_url": "https://itsnpl.com/buckler-shield/",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "Blocks ads, pop-ups, unwanted tabs, YouTube ads and phishing sites without breaking the video player.",
   "permissions": [
     "declarativeNetRequest",

@@ -174,7 +174,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return true;
   }
   if (msg?.type === 'phishRefresh') {
-    refreshFeeds().then(() => chrome.storage.local.get('phishFeedInfo')).then(reply);
+    Promise.all([refreshFeeds(), refreshRemoteRules()]).then(() => chrome.storage.local.get('phishFeedInfo')).then(reply);
     return true;
   }
 });

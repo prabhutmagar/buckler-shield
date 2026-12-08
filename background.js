@@ -88,7 +88,7 @@ const watched = new Map(); // new tabId -> { srcSite, sourceTabId, until, adOnly
 // Betting / casino sites that pop-under ad networks open (1xBet, Melbet…). Pop-ups and
 // tab redirects to these are blocked on every site, unless the user clicked a link to them.
 const AD_LANDING = /(^|[.-])(1xbet|1x-bet|1xbit|melbet|22bet|mostbet|1win|betwinner|linebet|megapari|paripesa|betandyou|helabet|888starz|parimatch|4rabet|dafabet|betway|bet365|betano|stake|bcgame|bc-game|pin-up|pinup|vulkan|joycasino|jvspin|1xslots|starda)([.-]|$)/i;
-const isAdLanding = (host) => !!host && AD_LANDING.test(host);
+const isAdLanding = (host) => !!host && (AD_LANDING.test(host) || !!remoteBetting?.test(host)); // remoteBetting: remote.js
 
 // ---- Blocked-item stats: per tab (for the popup) and all-time totals
 let queue = Promise.resolve();
@@ -207,4 +207,4 @@ chrome.tabs.onRemoved.addListener((tabId) => {
 });
 
 // ---- Phishing & malware protection
-importScripts('phish-core.js', 'phish.js');
+importScripts('phish-core.js', 'phish.js', 'remote.js');

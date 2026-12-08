@@ -5,7 +5,8 @@
   if (window.__streamShieldScam) return;
   window.__streamShieldScam = true;
 
-  const { enabled = true, scamAds = true } = await chrome.storage.local.get(['enabled', 'scamAds']);
+  const { enabled = true, scamAds = true, remoteRules } = await chrome.storage.local.get(['enabled', 'scamAds', 'remoteRules']);
+  const extra = remoteRules?.data || {}; // lists updated from the Buckler Shield website
   if (!enabled) return;
 
   // A real click on a visible link is the user's choice: tell the background, so a tab or
@@ -44,6 +45,8 @@
     'confirm (that )?you are not a robot', 'update (your )?(video )?(player|flash|browser) to (continue|watch|play)',
     'girls? (near|in your area)', 'singles? (near|in your area)', 'hot (girls|singles|moms)',
     'follow the instructions? on the next page',
+    // Updated wording from the website (plain text, matched case-insensitively)
+    ...(extra.scamPhrases || []).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')),
   ].join('|'), 'i');
   const PROTECT = 'video, iframe[src*="player"], input[type=password]';
 
@@ -64,7 +67,9 @@
 
   // Banner ads (Adsterra "atOptions … invoke.js") sit in floating boxes with a close button.
   // The ad script itself is blocked; remove the floating box it would have filled.
-  const AD_LOADER = 'script[src*="/invoke.js"], script[src*="/tag.min.js"]';
+  const validSelector = (sel) => { try { document.querySelector(sel); return true; } catch { return false; } };
+  const AD_LOADER = ['script[src*="/invoke.js"]', 'script[src*="/tag.min.js"]',
+    ...(extra.adLoaderSelectors || []).filter(validSelector)].join(', ');
   const killAdBoxes = () => {
     const loaders = [...document.querySelectorAll(AD_LOADER)];
     for (const s of document.querySelectorAll('script:not([src])')) {
